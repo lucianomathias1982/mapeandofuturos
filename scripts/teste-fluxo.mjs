@@ -19,6 +19,7 @@ const checkout = (await import("../netlify/functions/create-checkout.mjs")).defa
 const webhook = (await import("../netlify/functions/stripe-webhook.mjs")).default;
 const revisao = (await import("../netlify/functions/revisao.mjs")).default;
 const admin = (await import("../netlify/functions/admin.mjs")).default;
+const pagina = (await import("../netlify/functions/pedido.mjs")).default;
 
 let ok = 0; const t = async (n, f) => { await f(); ok++; console.log("✓", n); };
 const emails = () => fs.readdirSync("/tmp").filter(f => f.startsWith("mf-email-")).length;
@@ -103,5 +104,23 @@ await t("Admin: token obrigatório; amostra gera PDF", async () => {
   r = await admin(new Request(`https://x/?token=${process.env.ADMIN_TOKEN}&acao=amostra&nome=Maria%20da%20Silva&data=15/03/2009&foco=vocacional`));
   assert.equal(r.headers.get("content-type"), "application/pdf");
   r = await admin(new Request(`https://x/?token=${process.env.ADMIN_TOKEN}&acao=lista`)); assert.equal((await r.json()).length, 3);
+});
+await t("Sem e-mail configurado: Mapa liberado para download; acesso exige o código do pagamento", async () => {
+  process.env.MF_SEM_EMAIL = "1"; delete process.env.REVISAO_MANUAL;
+  const antes = emails();
+  await novoPedido("MF-TESTE0004", { stripeSession: "cs_test_1", nome: "Maria Eduarda da Silva Santos", dataNascimento: "15/03/2009" });
+  const url = (q) => new Request(`https://x/?pedido=MF-TESTE0004&${q}`);
+  assert.equal((await (await pagina(url("s=cs_test_1&acao=status"))).json()).estado, "aguardando_pagamento");
+  await webhook(eventoPago("MF-TESTE0004", "evt_5"));
+  const p = await lerPedido("MF-TESTE0004");
+  assert.equal(p.status, "entregue"); assert.equal(p.canal, "download"); assert.equal(emails() - antes, 0);
+  const st = await (await pagina(url("s=cs_test_1&acao=status"))).json();
+  assert.equal(st.estado, "pronto"); assert.equal(st.primeiroNome, "Maria"); assert.equal(st.emailEnviado, false);
+  const r = await pagina(url("s=cs_test_1&acao=baixar"));
+  assert.equal(r.headers.get("content-type"), "application/pdf"); assert.ok((await r.arrayBuffer()).byteLength > 10000);
+  assert.equal((await pagina(url("s=cs_test_outro&acao=baixar"))).status, 404);
+  assert.equal((await pagina(url("acao=baixar"))).status, 404);
+  assert.equal((await lerPedido("MF-TESTE0004")).downloads, 1);
+  delete process.env.MF_SEM_EMAIL;
 });
 console.log(`\n${ok} verificações do fluxo aprovadas.`);

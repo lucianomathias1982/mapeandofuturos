@@ -56,7 +56,7 @@ export default async (req) => {
     metadata: { orderId, foco: d.foco, menor: String(menor), versaoAnalise: VERSAO_ANALISE },
     payment_intent_data: { metadata: { orderId } },
     locale: "pt-BR",
-    success_url: `${site}/?pedido=${orderId}#obrigado`,
+    success_url: `${site}/?pedido=${orderId}&s={CHECKOUT_SESSION_ID}#obrigado`, // página do pedido, com o download
     cancel_url: `${site}/#caminhos`
   }, { idempotencyKey: `checkout-${orderId}-${versao}` });
 

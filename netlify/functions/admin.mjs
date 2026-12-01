@@ -3,6 +3,7 @@
 //   ?acao=status&pedido=MF-…                      → detalhes de um pedido
 //   ?acao=reprocessar&pedido=MF-…                 → tenta de novo a geração/entrega (zera o limite)
 //   ?acao=reenviar&pedido=MF-…                    → reenvia o PDF já aprovado ao cliente
+//   ?acao=link&pedido=MF-…                        → endereço da página de download do pedido (para mandar ao cliente)
 //   ?acao=amostra&nome=…&data=DD/MM/AAAA&foco=vocacional|retomada[&geracao=DD/MM/AAAA]
 //                                                 → gera um PDF de teste, sem pagamento e sem e-mail
 import crypto from "node:crypto";
@@ -42,6 +43,10 @@ export default async (req) => {
   const p = await lerPedido(q("pedido"));
   if (!p) return json({ erro: "pedido não encontrado" }, 404);
   if (acao === "status") return json({ ...p, linkRevisao: p.status === "em_revisao" ? linkRevisao(p.orderId) : undefined });
+  if (acao === "link") {
+    const site = (process.env.SITE_URL || process.env.URL || "").replace(/\/$/, "");
+    return json({ pedido: p.orderId, status: p.status, link: p.stripeSession ? `${site}/?pedido=${p.orderId}&s=${p.stripeSession}#obrigado` : null });
+  }
   if (acao === "reprocessar") return json(await processarPedido(p.orderId, { forcar: true }));
   if (acao === "reenviar") {
     if (!["entregue", "falha_entrega"].includes(p.status)) return json({ erro: `situação ${p.status} não permite reenvio` }, 409);
