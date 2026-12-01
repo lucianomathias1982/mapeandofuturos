@@ -161,6 +161,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .scroll-hint i{font-style:normal;display:inline-block;animation:mf-bob 1.2s ease-in-out infinite}
 @keyframes mf-bob{50%{transform:translateY(3px)}}
 .choice .p small{display:block;font-weight:400;font-size:12px;color:var(--ink-muted);margin-top:2px;text-align:right}
+.obg-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--blue-line);border-top-color:var(--ink);margin:8px auto 0;animation:mf-spin 0.9s linear infinite}
+@keyframes mf-spin{to{transform:rotate(360deg)}}
+#obgBaixar{margin-top:22px}
+.obg-nota{margin-top:18px;font-size:14px;color:var(--ink-muted)}
 .ask{margin-top:36px;padding:28px;border:1.5px solid var(--blue-line);border-radius:var(--r-md);text-align:center}
 .ask h3{font:500 24px/1.2 var(--serif)}
 .ask .btn{margin-top:16px}
@@ -410,7 +414,7 @@ header.top{background:rgba(255,252,247,.86)}
       <div class="stop reveal"><div class="dot">1</div><h3>Escolha o foco</h3><p>Orientação Vocacional ou Caminho da Retomada.</p></div>
       <div class="stop reveal"><div class="dot">2</div><h3>Conte um pouco sobre você</h3><p>Preencha seus dados e conte o que gostaria de esclarecer neste momento.</p></div>
       <div class="stop reveal"><div class="dot">3</div><h3>Faça o pagamento</h3><p>Confira seu pedido e siga para o pagamento de <b data-price="vocacional">R$ 230,00</b>.</p></div>
-      <div class="stop reveal"><div class="dot">4</div><h3>Receba seu Mapa</h3><p>Após a confirmação do pagamento, seu Mapa será gerado automaticamente e enviado em PDF para o e-mail informado.</p></div>
+      <div class="stop reveal"><div class="dot">4</div><h3>Receba seu Mapa</h3><p>Após a confirmação do pagamento, seu Mapa é gerado automaticamente e liberado para download em PDF na mesma hora.</p></div>
     </div>
   </div>
 </section>
@@ -458,8 +462,8 @@ header.top{background:rgba(255,252,247,.86)}
     <details><summary>O que preciso informar?</summary><p>Informe seu nome completo de registro e sua data de nascimento. Se quiser, conte algo sobre seu momento para ajudar a direcionar os exemplos.</p></details>
     <details><summary>Quanto custa?</summary><p>O Mapa custa <span data-price="vocacional">R$ 230,00</span>, em pagamento único, para Orientação Vocacional ou Caminho da Retomada.</p></details>
     <details><summary>O Mapa é um teste psicológico?</summary><p>O Mapa é um relatório de autoconhecimento e orientação. A metodologia foi desenvolvida por Celso Junqueira a partir de sua experiência com análises pessoais e ajuda você a reconhecer seus potenciais e pensar em como colocá-los em prática.</p><p>Se quiser contar um pouco da sua história, o Mapa pode também trazer orientações mais próximas do momento que você está vivendo.</p><p>O Mapa não é um teste psicológico e não substitui acompanhamento psicológico, psiquiátrico ou médico.</p></details>
-    <details><summary>Meu filho é menor de idade. Como funciona?</summary><p>O pedido é feito pelo responsável legal. Ele pode preencher o formulário com o participante e informar o e-mail em que deseja receber o Mapa.</p></details>
-    <details><summary>Em quanto tempo recebo?</summary><p>Assim que o pagamento for confirmado, seu Mapa será gerado e enviado automaticamente em PDF para o e-mail informado no pedido.</p></details>
+    <details><summary>Meu filho é menor de idade. Como funciona?</summary><p>O pedido é feito pelo responsável legal. Ele pode preencher o formulário com o participante, fazer o pagamento e baixar o Mapa ao final.</p></details>
+    <details><summary>Em quanto tempo recebo?</summary><p>Na hora. Assim que o pagamento for confirmado, seu Mapa é gerado automaticamente e fica disponível para download, em PDF, na página do seu pedido. Guarde o arquivo e o endereço dessa página para baixar de novo quando quiser.</p></details>
     <details><summary>Meus dados ficam seguros?</summary><p>Usamos suas respostas apenas para elaborar o seu Mapa. Não vendemos nem compartilhamos dados, e você pode pedir a exclusão a qualquer momento.</p></details>
     <details><summary>E se eu me arrepender?</summary><p>Você pode cancelar em até 7 dias após a compra, com reembolso integral, conforme o Código de Defesa do Consumidor.</p></details>
     <div class="ask">
@@ -473,7 +477,7 @@ header.top{background:rgba(255,252,247,.86)}
   <div class="wrap">
     <div class="cta-final reveal">
       <h2>O seu próximo capítulo pode começar hoje.</h2>
-      <p>Em poucos minutos você informa seus dados. Assim que o pagamento é confirmado, o seu Mapa chega por e-mail.</p>
+      <p>Em poucos minutos você informa seus dados. Assim que o pagamento é confirmado, o seu Mapa fica pronto para baixar.</p>
       <div class="row"><button class="btn btn-primary" data-open>Mapear meu futuro</button><a class="btn btn-ghost" href="#duvidas">Tirar dúvidas</a></div>
     </div>
   </div>
@@ -482,9 +486,12 @@ header.top{background:rgba(255,252,247,.86)}
 <section id="obrigado">
   <div class="wrap" style="max-width:640px;text-align:center">
     <svg viewBox="0 0 64 64" width="72" height="72" fill="none" style="margin:0 auto 24px" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke="#0E2A3B" stroke-width="2.4"/><circle cx="32" cy="32" r="12" stroke="#0E2A3B" stroke-width="2.4"/><circle cx="32" cy="32" r="4.5" fill="#3FB5A3"/></svg>
-    <p class="eyebrow">Pagamento confirmado</p>
-    <h2 style="margin:12px 0 16px">Estamos preparando seu Mapa.</h2>
-    <p class="muted">Pagamento confirmado. Estamos preparando seu Mapa. O PDF será enviado para <b id="obgEmail" style="color:var(--ink)">o e-mail informado</b>. Se não encontrar em alguns minutos, confira a caixa de spam.</p>
+    <p class="eyebrow" id="obgEyebrow">Pagamento recebido</p>
+    <h2 style="margin:12px 0 16px" id="obgTitulo">Estamos preparando seu Mapa.</h2>
+    <p class="muted" id="obgTexto">Isso leva alguns segundos. Mantenha esta página aberta.</p>
+    <div class="obg-spin" id="obgSpin" aria-hidden="true"></div>
+    <a class="btn btn-primary" id="obgBaixar" hidden>Baixar meu Mapa (PDF)</a>
+    <p class="obg-nota" id="obgNota" hidden>Guarde o arquivo no seu computador ou celular. Se precisar baixar de novo, volte a este mesmo endereço: salve-o nos favoritos.</p>
     <a class="btn btn-ghost" href="#inicio" style="margin-top:24px" id="backHome">Voltar ao início</a>
   </div>
 </section>
@@ -537,7 +544,7 @@ header.top{background:rgba(255,252,247,.86)}
 
         <fieldset class="only-minor">
           <legend>Responsável legal</legend>
-          <p class="hint muted" style="margin:-4px 0 12px;font-size:14px">Para participantes com menos de 18 anos, o pedido é feito pelo responsável, que recebe o Mapa no e-mail informado.</p>
+          <p class="hint muted" style="margin:-4px 0 12px;font-size:14px">Para participantes com menos de 18 anos, o pedido é feito pelo responsável, que faz o pagamento e baixa o Mapa ao final.</p>
           <div class="f"><label for="resp_nome">Nome do responsável</label><input id="resp_nome" name="resp_nome" type="text" data-minor-required></div>
           <div class="f"><label for="resp_parentesco">Parentesco</label><select id="resp_parentesco" name="resp_parentesco" data-minor-required><option value="">Selecione</option><option>Mãe</option><option>Pai</option><option>Tutor(a) legal</option><option>Outro responsável legal</option></select></div>
         </fieldset>
@@ -545,7 +552,7 @@ header.top{background:rgba(255,252,247,.86)}
         <fieldset>
           <legend>Contato para envio</legend>
           <div class="row2">
-            <div class="f"><label for="email">E-mail que receberá o PDF</label><input id="email" name="email" type="email" autocomplete="email" required><span class="hint">O Mapa em PDF será enviado para este endereço.</span></div>
+            <div class="f"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="hint">Para o recibo do pagamento e para falarmos com você, se for preciso.</span></div>
             <div class="f"><label for="email2">Confirme o e-mail</label><input id="email2" name="email2" type="email" autocomplete="off" required></div>
           </div>
           <div class="f"><label for="whatsapp">WhatsApp <span class="muted" style="font-weight:400">(opcional, para suporte)</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000"></div>
@@ -736,7 +743,7 @@ $("#nextBtn").addEventListener("click", async () => {
     if (MODE === "prepedido"){ await prePedido(); return finish(); }
     let res, j = {};
     try { res = await fetch(CONFIG.checkoutEndpoint, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(data())}); j = await res.json().catch(()=>({})); } catch(_) {}
-    if (res && res.ok && j.url) { try { sessionStorage.setItem("mf_email", data().email); } catch(_){} location.href = j.url; return; }
+    if (res && res.ok && j.url) { location.href = j.url; return; }
     if (res && (res.status === 400 || res.status === 409)) {
       btn.disabled = false;
       if (j.campo) { show(2); const el = $("#" + j.campo); if (el) { el.classList.add("invalid"); el.focus(); } err(2, j.error); }
@@ -749,13 +756,47 @@ $("#nextBtn").addEventListener("click", async () => {
 });
 function finish(){
   if (MODE === "prepedido"){
-    $("#obrigado .eyebrow").textContent = "Pedido recebido";
-    $("#obrigado h2").textContent = "Seu pedido chegou até nós.";
-    $("#obrigado p.muted").textContent = "Em até 1 dia útil você recebe, no e-mail informado, o link seguro para concluir o pagamento. Depois dele, o seu Mapa chega " + CONFIG.delivery + ".";
+    acompanhando = true;
+    obg({ eyebrow:"Pedido recebido", titulo:"Seu pedido chegou até nós.", texto:"Em até 1 dia útil você recebe, no e-mail informado, o link seguro para concluir o pagamento.", girando:false });
   }
   close(); form.reset(); try { sessionStorage.removeItem("mf_chave"); } catch(_){} location.hash = "obrigado"; route();
 }
-function route(){ const t = location.hash === "#obrigado"; document.body.classList.toggle("thanks", t); if (t) { scrollTo(0,0); try { const em = sessionStorage.getItem("mf_email"); if (em) $("#obgEmail").textContent = em; sessionStorage.removeItem("mf_chave"); } catch(_){} } }
+function route(){ const t = location.hash === "#obrigado"; document.body.classList.toggle("thanks", t); if (t) { scrollTo(0,0); try { sessionStorage.removeItem("mf_chave"); } catch(_){} acompanharPedido(); } }
+
+/* Página do pedido: acompanha a geração e libera o download (sem login; o endereço é a chave de acesso) */
+let acompanhando = false;
+function obg(o){
+  if (o.eyebrow != null) $("#obgEyebrow").textContent = o.eyebrow;
+  if (o.titulo != null) $("#obgTitulo").textContent = o.titulo;
+  if (o.texto != null) $("#obgTexto").textContent = o.texto;
+  $("#obgSpin").hidden = !o.girando;
+  $("#obgBaixar").hidden = !o.baixar; if (o.baixar) $("#obgBaixar").href = o.baixar;
+  $("#obgNota").hidden = !o.baixar;
+}
+async function acompanharPedido(){
+  if (acompanhando) return;
+  const q = new URLSearchParams(location.search), pedido = q.get("pedido"), sess = q.get("s");
+  if (!pedido || !sess) { obg({ eyebrow:"Pedido recebido", titulo:"Obrigado.", texto:"Se você concluiu o pagamento, use o endereço de retorno do pagamento para baixar o seu Mapa. Em caso de dúvida, escreva para " + CONFIG.contact + ".", girando:false }); return; }
+  acompanhando = true;
+  const base = "/.netlify/functions/pedido?pedido=" + encodeURIComponent(pedido) + "&s=" + encodeURIComponent(sess);
+  const inicio = Date.now();
+  for (;;) {
+    let r = null; try { r = await fetch(base + "&acao=status", {cache:"no-store"}).then(x => x.ok ? x.json() : null); } catch(_){}
+    const minutos = (Date.now() - inicio) / 60000;
+    if (!r) { obg({ eyebrow:"Pedido", titulo:"Não encontramos este pedido.", texto:"Confira se o endereço está completo. Em caso de dúvida, escreva para " + CONFIG.contact + ".", girando:false }); break; }
+    if (r.estado === "pronto") {
+      obg({ eyebrow:"Pagamento confirmado", titulo: (r.primeiroNome ? r.primeiroNome + ", seu" : "Seu") + " Mapa está pronto.", texto: r.emailEnviado ? "Clique para baixar o PDF. Uma cópia também foi enviada para " + r.email + "." : "Clique para baixar o PDF.", girando:false, baixar: base + "&acao=baixar" });
+      break;
+    }
+    if (r.estado === "em_revisao") { obg({ eyebrow:"Pagamento confirmado", titulo:"Seu Mapa está em revisão final.", texto:"Volte a este endereço mais tarde para baixar o PDF. Salve-o nos favoritos.", girando:false }); break; }
+    if (r.estado === "pagamento_nao_concluido") { obg({ eyebrow:"Pagamento", titulo:"O pagamento não foi concluído.", texto:"Nenhum valor foi cobrado. Você pode fazer um novo pedido quando quiser.", girando:false }); break; }
+    if (r.estado === "erro") { obg({ eyebrow:"Pagamento confirmado", titulo:"Tivemos um problema ao gerar seu Mapa.", texto:"Já fomos avisados e vamos resolver. Escreva para " + CONFIG.contact + " informando o pedido " + pedido + ".", girando:false }); break; }
+    if (r.estado === "aguardando_pagamento") obg({ eyebrow:"Pagamento", titulo:"Aguardando a confirmação do pagamento.", texto: minutos < 2 ? "Isso costuma levar poucos segundos. Mantenha esta página aberta." : "Alguns meios de pagamento levam mais tempo. Volte a este endereço mais tarde: o Mapa estará disponível assim que o pagamento for confirmado.", girando: minutos < 2 });
+    else obg({ eyebrow:"Pagamento confirmado", titulo:"Estamos preparando seu Mapa.", texto: minutos < 2 ? "Isso leva alguns segundos. Mantenha esta página aberta." : "Está levando mais que o normal. Você pode esperar aqui ou voltar a este endereço mais tarde.", girando:true });
+    if (minutos > 10) break;
+    await new Promise(res => setTimeout(res, minutos < 1 ? 2000 : 5000));
+  }
+}
 addEventListener("hashchange", route); route();
 try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".reveal").forEach(el=>io.observe(el));}catch(_){$$(".reveal").forEach(el=>el.classList.add("in"))}
 $("#backHome").addEventListener("click", () => { document.body.classList.remove("thanks"); });

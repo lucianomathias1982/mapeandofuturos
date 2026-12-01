@@ -46,7 +46,10 @@ export default async (req) => {
   let pedido = await salvarPedido({ ...(existente || {}), ...base, status: existente?.status || "aguardando_pagamento", historico: existente?.historico || [{ status: "aguardando_pagamento", em: base.criadoEm }] });
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-  const site = (process.env.SITE_URL || process.env.URL || "").replace(/\/$/, "");
+  // O retorno do pagamento volta ao mesmo endereço em que a pessoa comprou (domínio próprio, netlify.app ou prévia).
+  const origem = new URL(req.url).origin;
+  const conhecido = /^https:\/\/(([a-z0-9-]+--)?mapeandofuturos\.netlify\.app|(www\.)?mapeandofuturos\.com)$/.test(origem);
+  const site = conhecido ? origem : (process.env.SITE_URL || process.env.URL || "").replace(/\/$/, "");
   const versao = crypto.createHash("sha1").update(`${nome}|${nasc.texto}|${email}|${d.foco}`).digest("hex").slice(0, 8);
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -56,7 +59,7 @@ export default async (req) => {
     metadata: { orderId, foco: d.foco, menor: String(menor), versaoAnalise: VERSAO_ANALISE },
     payment_intent_data: { metadata: { orderId } },
     locale: "pt-BR",
-    success_url: `${site}/?pedido=${orderId}#obrigado`,
+    success_url: `${site}/?pedido=${orderId}&s={CHECKOUT_SESSION_ID}#obrigado`, // página do pedido, com o download
     cancel_url: `${site}/#caminhos`
   }, { idempotencyKey: `checkout-${orderId}-${versao}` });
 
